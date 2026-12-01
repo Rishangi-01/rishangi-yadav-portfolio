@@ -4,7 +4,6 @@ const generateToken = require('../utils/generateToken');
 const loginAdmin = async (req, res) => {
   try {
     const { email, password } = req.body;
-    console.log('Login request received:', { email, password });
     if (!email || !password) {
       return res.status(400).json({
         success: false,
@@ -16,16 +15,8 @@ const loginAdmin = async (req, res) => {
 
     const admin = await Admin.findOne({ email: normalizedEmail });
 
-    console.log('Admin found:', !!admin);
-
     if (admin) {
-      console.log('Admin email:', admin.email);
-      console.log('Admin role:', admin.role);
-      console.log('Password hash exists:', !!admin.password);
-
       const passwordMatched = await admin.matchPassword(password);
-
-      console.log('Password matched:', passwordMatched);
 
       if (!passwordMatched) {
         return res.status(401).json({
@@ -34,8 +25,6 @@ const loginAdmin = async (req, res) => {
         });
       }
     } else {
-      console.log('Admin not found:', normalizedEmail);
-
       return res.status(401).json({
         success: false,
         message: 'Admin account not found',
