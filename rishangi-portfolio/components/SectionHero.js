@@ -18,10 +18,17 @@ import {
 } from "react-icons/fa";
 
 import { motion } from "motion/react";
-import { useState } from "react";
+import { FloatingTechIcons, Typewriter, useHeroPointer } from "./HeroEffects";
+
+const ROLES = [
+  "MERN Stack Developer",
+  "Full-Stack Developer",
+  "React & Next.js Developer",
+  "Node.js Backend Developer",
+];
 
 export default function SectionHero() {
-  const [pointer, setPointer] = useState({ x: 0, y: 0 });
+  const { pointerX, pointerY, handlePointerMove, handlePointerLeave } = useHeroPointer();
 
   const socials = [
     {
@@ -46,20 +53,15 @@ export default function SectionHero() {
     },
   ];
 
-  const handlePointerMove = (event) => {
-    const rect = event.currentTarget.getBoundingClientRect();
-    const x = ((event.clientX - rect.left) / rect.width - 0.5) * 2;
-    const y = ((event.clientY - rect.top) / rect.height - 0.5) * 2;
-
-    setPointer({ x, y });
-  };
-
   return (
     <section
       id="home"
       onMouseMove={handlePointerMove}
+      onMouseLeave={handlePointerLeave}
       className="hero-section relative flex min-h-screen items-center overflow-hidden px-5 pt-24 transition-colors duration-500 sm:px-8 lg:px-5"
     >
+      <FloatingTechIcons pointerX={pointerX} pointerY={pointerY} />
+
       {/* Background */}
       {/* <div className="pointer-events-none absolute inset-0 -z-20 overflow-hidden">
         <motion.div
@@ -155,7 +157,7 @@ export default function SectionHero() {
             transition={{ duration: 0.7 }}
             className="mb-4 text-lg font-medium text-[var(--hero-muted)] sm:text-xl"
           >
-            Hello, I'm
+            Hello, I&apos;m
           </motion.div>
 
           {/* Name */}
@@ -185,9 +187,10 @@ export default function SectionHero() {
               duration: 0.7,
               delay: 0.25,
             }}
-            className="mt-5 text-[25px] font-semibold text-[var(--hero-text)] sm:text-3xl"
+            className="mt-5 min-h-[1.4em] whitespace-nowrap text-[clamp(16px,5.2vw,22px)] font-semibold text-[var(--hero-text)] sm:text-3xl"
           >
-            MERN Stack Developer
+            <span className="text-[var(--hero-muted)]">I&apos;m a </span>
+            <Typewriter words={ROLES} />
           </motion.h2>
 
           {/* Description */}
@@ -343,7 +346,7 @@ export default function SectionHero() {
             RIGHT IMAGE
         ===================================================== */}
 
-        <div className="relative mx-auto flex h-[510px] w-full max-w-[600px] items-center justify-center lg:h-[100%]">
+        <div className="relative z-10 mx-auto flex h-[510px] w-full max-w-[600px] items-center justify-center lg:h-[100%]">
 
           <img
             src="/images/ri.png"

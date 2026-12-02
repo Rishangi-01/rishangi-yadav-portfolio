@@ -401,6 +401,20 @@ html.light .hero-floating-card {
 }
 
 /* =====================================================
+   HERO TYPEWRITER CURSOR
+===================================================== */
+
+.typewriter-cursor {
+  animation: typewriter-blink 1s steps(1) infinite;
+}
+
+@keyframes typewriter-blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+/* =====================================================
    REDUCED MOTION
 ===================================================== */
 
