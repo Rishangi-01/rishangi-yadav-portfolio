@@ -1,5 +1,8 @@
 "use client";
 
+import { useEffect, useRef, useState } from "react";
+import { animate, motion, useInView, useReducedMotion } from "motion/react";
+
 import { FaArrowRight, FaBox, FaDatabase, FaFigma, FaGithub, FaGlobe, FaPalette, FaServer, FaStar, FaTrophy, FaWrench } from "react-icons/fa";
 import { IoIosGitBranch, IoIosSend } from "react-icons/io";
 import { IoShieldCheckmark } from "react-icons/io5";
@@ -76,7 +79,44 @@ const skillGroups = [
   },
 ];
 
+const EASE = [0.22, 1, 0.36, 1];
+
+const fadeUp = {
+  hidden: { opacity: 0, y: 30, filter: "blur(6px)" },
+  show: { opacity: 1, y: 0, filter: "blur(0px)", transition: { duration: 0.7, ease: EASE } },
+};
+
+/* Counts "10+" up from 0 when it scrolls into view; non-numbers ("MERN") are shown as-is. */
+function CountUp({ value }) {
+  const match = /^(\d+)(.*)$/.exec(value);
+  const ref = useRef(null);
+  const inView = useInView(ref, { once: true, amount: 0.6 });
+  const reduceMotion = useReducedMotion();
+  const [count, setCount] = useState(0);
+
+  useEffect(() => {
+    if (!match || !inView || reduceMotion) return undefined;
+    const controls = animate(0, Number(match[1]), {
+      duration: 1.4,
+      ease: "easeOut",
+      onUpdate: (latest) => setCount(Math.round(latest)),
+    });
+    return () => controls.stop();
+  }, [inView, reduceMotion]); // eslint-disable-line react-hooks/exhaustive-deps
+
+  if (!match) return <span ref={ref}>{value}</span>;
+
+  return (
+    <span ref={ref}>
+      {reduceMotion ? match[1] : count}
+      {match[2]}
+    </span>
+  );
+}
+
 export default function About() {
+  const reduceMotion = useReducedMotion();
+
   return (
     <section
       id="about"
@@ -89,77 +129,126 @@ export default function About() {
       <div className="relative mx-auto max-w-8xl lg:px-8">
         <div className="grid grid-cols-1 gap-14 lg:gap-16">
 
-          <div className="animate-about gap-8 lg:flex lg:items-center lg:justify-between">
-            <div className="grid grid-cols-1 gap-3 md:grid-cols-[1fr_180px] lg:grid-cols-[1fr_185px]">
+          {/* ===== 2 columns: text left | image + stats right ===== */}
+          <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-2 lg:gap-16">
 
-              <div className="order-2 md:order-1">
-                <p className="mb-3 text-sm font-bold uppercase tracking-[0.16em] text-[var(--primary-light)]">
-                  About Me
-                </p>
+            {/* LEFT: text */}
+            <motion.div
+              initial={reduceMotion ? false : "hidden"}
+              whileInView="show"
+              viewport={{ once: true, amount: 0.3 }}
+              variants={{ show: { transition: { staggerChildren: 0.12 } } }}
+            >
+              <motion.p
+                variants={fadeUp}
+                className="mb-3 text-sm font-bold uppercase tracking-[0.16em] text-[var(--primary-light)]"
+              >
+                About Me
+              </motion.p>
 
-                <h2 className="mb-5 mt-5 text-3xl font-bold tracking-tight sm:text-4xl">
-                  Who I Am
-                </h2>
+              <motion.h2
+                variants={fadeUp}
+                className="mb-5 text-3xl font-bold tracking-tight sm:text-4xl lg:text-5xl"
+              >
+                Who I Am
+              </motion.h2>
 
-                <p className="max-w-xl text-[15px] leading-7 text-[var(--muted)]">
-                  I&apos;m a passionate MERN Stack developer with 2+ years of experience creating modern, scalable, and user-friendly web applications. I love solving problems, learning new technologies, and creating products that make an impact.
-                </p>
+              <motion.span
+                variants={{ hidden: { scaleX: 0 }, show: { scaleX: 1, transition: { duration: 0.7, ease: EASE } } }}
+                className="mb-6 block h-1 w-20 origin-left rounded-full bg-gradient-to-r from-purple-500 to-blue-500"
+              />
 
-                <a
-                  href="#experience"
-                  className="group mt-7 inline-flex items-center gap-3 rounded-full border border-[var(--primary)] px-6 py-2.5 text-sm font-semibold transition-all duration-300 hover:bg-[var(--primary)] hover:shadow-[0_0_25px_rgba(139,92,246,0.35)]"
-                >
-                  View My Work
-                  <FaArrowRight
-                    size={17}
-                    className="transition-transform duration-300 group-hover:translate-x-1"
+              <motion.p
+                variants={fadeUp}
+                className="max-w-xl text-[15px] leading-7 text-[var(--muted)] sm:text-base sm:leading-8"
+              >
+                I&apos;m a passionate MERN Stack developer with 2+ years of experience creating modern, scalable, and user-friendly web applications. I love solving problems, learning new technologies, and creating products that make an impact.
+              </motion.p>
+
+              <motion.a
+                variants={fadeUp}
+                href="#experience"
+                whileHover={reduceMotion ? undefined : { y: -3 }}
+                whileTap={{ scale: 0.96 }}
+                className="group mt-8 inline-flex items-center gap-3 rounded-full border border-[var(--primary)] px-6 py-2.5 text-sm font-semibold transition-colors duration-300 hover:bg-[var(--primary)] hover:text-white hover:shadow-[0_0_25px_rgba(139,92,246,0.35)]"
+              >
+                View My Work
+                <FaArrowRight
+                  size={17}
+                  className="transition-transform duration-300 group-hover:translate-x-1"
+                />
+              </motion.a>
+            </motion.div>
+
+            {/* RIGHT: image on top, stats below */}
+            <div className="flex flex-col items-center">
+              <motion.div
+                initial={reduceMotion ? false : { opacity: 0, scale: 0.85, rotate: -4 }}
+                whileInView={{ opacity: 1, scale: 1, rotate: 0 }}
+                viewport={{ once: true, amount: 0.3 }}
+                transition={{ type: "spring", stiffness: 120, damping: 16 }}
+                className="relative w-full max-w-[340px] sm:max-w-[380px]"
+              >
+                {/* Glow + rotating gradient ring */}
+                <div className="absolute -inset-3 rounded-[28px] bg-[var(--primary)]/20 blur-2xl" />
+                <div aria-hidden="true" className="absolute -inset-[3px] overflow-hidden rounded-[27px]">
+                  <motion.div
+                    animate={reduceMotion ? undefined : { rotate: 360 }}
+                    transition={{ duration: 6, repeat: Infinity, ease: "linear" }}
+                    className="absolute -inset-1/2 bg-[conic-gradient(from_0deg,transparent_0deg,#8b5cf6_90deg,#3b82f6_180deg,transparent_270deg)]"
                   />
-                </a>
-              </div>
-
-              <div className="order-1 flex justify-center md:order-2 md:justify-end">
-                <div className="profile-image-wrapper relative">
-                  <div className="absolute inset-0 rounded-xl bg-[var(--primary)]/20 blur-2xl" />
-
-                  <div className="relative overflow-hidden rounded-xl border border-[var(--border)] bg-[var(--card)] shadow-2xl" style={{ height: "100%" }}>
-                    <img
-                      src="/images/profile.png"
-                      alt="Profile"
-                      height={330}
-                      className="h-[280px] lg:w-[175px] w-[100%] object-cover transition duration-700 hover:scale-105 sm:h-[320px]"
-                    />
-                  </div>
                 </div>
-              </div>
-            </div>
 
-            <div className="mt-8 grid grid-cols-2 gap-4 lg:mt-0 lg:w-[260px] lg:shrink-0 lg:grid-cols-1">
-              {stats.map((stat, index) => {
-                const Icon = stat.icon;
+                <motion.div
+                  animate={reduceMotion ? undefined : { y: [0, -10, 0] }}
+                  transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
+                  className="relative overflow-hidden rounded-3xl border border-[var(--border)] bg-[var(--card)] shadow-2xl"
+                >
+                  <img
+                    src="/images/profile.png"
+                    alt="Rishangi Yadav"
+                    width={500}
+                    height={500}
+                    className="aspect-square w-full object-cover transition duration-700 hover:scale-105"
+                  />
+                </motion.div>
+              </motion.div>
 
-                return (
-                  <div
-                    key={stat.label}
-                    className="stat-card group flex lg:min-h-[45px] min-h-[80px] items-center gap-5 rounded-xl border border-[var(--border-light)] px-5 backdrop-blur-sm transition-all duration-300 hover:-translate-y-1 hover:border-[var(--primary)]/60 hover:shadow-[0_10px_35px_rgba(139,92,246,0.12)]"
-                    style={{
-                      animationDelay: `${index * 120}ms`,
-                    }}
-                  >
-                    <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full border border-[var(--primary)]/60 bg-[var(--primary)]/5 text-[var(--primary-light)] transition-all duration-300 group-hover:rotate-6 group-hover:scale-110">
-                      <Icon size={22} />
-                    </div>
+              {/* Stats under the image */}
+              <motion.div
+                initial={reduceMotion ? false : "hidden"}
+                whileInView="show"
+                viewport={{ once: true, amount: 0.4 }}
+                variants={{ show: { transition: { staggerChildren: 0.12, delayChildren: 0.25 } } }}
+                className="mt-8 grid w-full max-w-[520px] grid-cols-3 gap-3 sm:gap-4"
+              >
+                {stats.map((stat) => {
+                  const Icon = stat.icon;
 
-                    <div>
-                      <h3 className="text-xl font-bold sm:text-2xl">
-                        {stat.value}
+                  return (
+                    <motion.div
+                      key={stat.label}
+                      variants={{
+                        hidden: { opacity: 0, y: 30, scale: 0.9 },
+                        show: { opacity: 1, y: 0, scale: 1, transition: { type: "spring", stiffness: 160, damping: 14 } },
+                      }}
+                      whileHover={reduceMotion ? undefined : { y: -6 }}
+                      className="group relative flex flex-col items-center overflow-hidden rounded-2xl border border-[var(--border-light)] px-2 py-4 text-center backdrop-blur-sm transition-colors duration-300 hover:border-[var(--primary)]/60 hover:shadow-[0_10px_35px_rgba(139,92,246,0.15)] sm:px-4 sm:py-5"
+                    >
+                      <div className="mb-2 flex h-10 w-10 items-center justify-center rounded-full border border-[var(--primary)]/60 bg-[var(--primary)]/5 text-[var(--primary-light)] transition-transform duration-300 group-hover:rotate-12 group-hover:scale-110 sm:h-12 sm:w-12">
+                        <Icon size={20} />
+                      </div>
+
+                      <h3 className="text-lg font-bold sm:text-2xl">
+                        <CountUp value={stat.value} />
                       </h3>
-                      <p className="text-sm text-[var(--muted)]">
+                      <p className="text-[11px] leading-4 text-[var(--muted)] sm:text-sm">
                         {stat.label}
                       </p>
-                    </div>
-                  </div>
-                );
-              })}
+                    </motion.div>
+                  );
+                })}
+              </motion.div>
             </div>
           </div>
 
