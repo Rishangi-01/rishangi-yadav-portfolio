@@ -1,8 +1,13 @@
 const fs = require('fs');
+const os = require('os');
 const path = require('path');
 const multer = require('multer');
 
-const uploadsDirectory = path.join(__dirname, '..', 'uploads');
+// Vercel's filesystem is read-only except /tmp (and /tmp is wiped between instances),
+// so uploads there are temporary. Use Cloudinary/Vercel Blob/S3 for permanent images.
+const uploadsDirectory = process.env.VERCEL
+  ? path.join(os.tmpdir(), 'uploads')
+  : path.join(__dirname, '..', 'uploads');
 fs.mkdirSync(uploadsDirectory, { recursive: true });
 
 const storage = multer.diskStorage({
@@ -31,4 +36,4 @@ const imageUpload = multer({
   },
 });
 
-module.exports = { imageUpload };
+module.exports = { imageUpload, uploadsDirectory };

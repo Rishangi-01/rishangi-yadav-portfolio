@@ -1,43 +1,56 @@
 const mongoose = require('mongoose');
-const { MongoMemoryServer } = require('mongodb-memory-server');
 
+// Cached across warm serverless invocations (Vercel) so we don't reconnect on every request.
+let connectionPromise = null;
 let mongoMemoryServer;
 
-const connectDB = async () => {
-  try {
-    let mongoUri = process.env.MONGO_URI;
+const isServerless = Boolean(process.env.VERCEL);
 
-    if (!mongoUri) {
-      mongoMemoryServer = await MongoMemoryServer.create();
-      mongoUri = mongoMemoryServer.getUri();
-      process.env.MONGO_URI = mongoUri;
-      console.log('Using in-memory MongoDB for development');
+const startMemoryServer = async () => {
+  // Required lazily: mongodb-memory-server is a dev-only fallback and must never load on Vercel.
+  const { MongoMemoryServer } = require('mongodb-memory-server');
+  mongoMemoryServer = await MongoMemoryServer.create();
+  const mongoUri = mongoMemoryServer.getUri();
+  process.env.MONGO_URI = mongoUri;
+  return mongoUri;
+};
+
+const connectOnce = async () => {
+  let mongoUri = process.env.MONGO_URI;
+
+  if (!mongoUri) {
+    if (isServerless || process.env.NODE_ENV === 'production') {
+      throw new Error('MONGO_URI is not set');
     }
+    mongoUri = await startMemoryServer();
+    console.log('Using in-memory MongoDB for development');
+  }
 
-    const conn = await mongoose.connect(mongoUri, {
-      serverSelectionTimeoutMS: 5001,
-    });
-
+  try {
+    const conn = await mongoose.connect(mongoUri, { serverSelectionTimeoutMS: 5001 });
     console.log(`MongoDB connected: ${conn.connection.host}`);
   } catch (error) {
-    if (process.env.NODE_ENV !== 'production' && !mongoMemoryServer) {
-      try {
-        mongoMemoryServer = await MongoMemoryServer.create();
-        const mongoUri = mongoMemoryServer.getUri();
-        process.env.MONGO_URI = mongoUri;
-        const conn = await mongoose.connect(mongoUri, {
-          serverSelectionTimeoutMS: 5001,
-        });
-        console.log(`MongoDB connected via fallback memory server: ${conn.connection.host}`);
-        return;
-      } catch (fallbackError) {
-        console.error(`MongoDB fallback connection failed: ${fallbackError.message}`);
-      }
+    if (isServerless || process.env.NODE_ENV === 'production' || mongoMemoryServer) {
+      throw error;
     }
-
     console.error(`MongoDB connection failed: ${error.message}`);
-    process.exit(1);
+    const fallbackUri = await startMemoryServer();
+    const conn = await mongoose.connect(fallbackUri, { serverSelectionTimeoutMS: 5001 });
+    console.log(`MongoDB connected via fallback memory server: ${conn.connection.host}`);
   }
+};
+
+const connectDB = async () => {
+  if (mongoose.connection.readyState === 1) return;
+
+  if (!connectionPromise) {
+    connectionPromise = connectOnce().catch((error) => {
+      connectionPromise = null; // allow a retry on the next request
+      throw error;
+    });
+  }
+
+  return connectionPromise;
 };
 
 module.exports = connectDB;
