@@ -2,7 +2,6 @@
 
 import { useState } from "react";
 import {
-  Code2,
   Menu,
   X,
   ArrowUpRight,
@@ -10,6 +9,7 @@ import {
 
 import { motion, AnimatePresence } from "motion/react";
 
+import Logo from "./Logo";
 import ThemeToggle from "./ThemeToggle";
 
 const navItems = [
@@ -55,26 +55,11 @@ export default function Navbar() {
 
           <motion.button
             onClick={() => scrollToSection("Home")}
-            whileHover={{ scale: 1.03 }}
-            className="flex items-center gap-3"
+            whileTap={{ scale: 0.96 }}
+            aria-label="Rishangi Yadav - go to home"
+            className="flex items-center"
           >
-            <motion.div
-              animate={{
-                rotate: [0, -5, 5, 0],
-              }}
-              transition={{
-                duration: 4,
-                repeat: Infinity,
-                repeatDelay: 3,
-              }}
-              className="text-purple-500"
-            >
-              <Code2 size={34} strokeWidth={2.5} />
-            </motion.div>
-
-            <span className="text-xl font-semibold tracking-wide text-white">
-              Rishangi
-            </span>
+            <Logo />
           </motion.button>
 
           {/* Desktop Navigation */}

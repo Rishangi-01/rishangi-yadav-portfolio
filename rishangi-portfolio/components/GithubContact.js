@@ -604,7 +604,7 @@ function ContactSection({
 
                         <ContactItem
                             icon={MapPin}
-                            text="Lucknow, India"
+                            text="Noida, India"
                         />
                     </div>
 

@@ -615,3 +615,27 @@ html.light .hero-floating-card {
     #8b5cf6
   ) !important;
 }
+/* ================================
+   ABOUT BACKGROUND
+================================ */
+
+.about-grid {
+  background-image:
+    linear-gradient(rgba(139, 92, 246, 0.07) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(139, 92, 246, 0.07) 1px, transparent 1px);
+  background-size: 48px 48px;
+  mask-image: radial-gradient(ellipse at 50% 35%, black 0%, rgba(0, 0, 0, 0.5) 45%, transparent 80%);
+  -webkit-mask-image: radial-gradient(ellipse at 50% 35%, black 0%, rgba(0, 0, 0, 0.5) 45%, transparent 80%);
+  animation: aboutGridMove 20s linear infinite;
+}
+
+@keyframes aboutGridMove {
+  to {
+    background-position: 48px 48px;
+  }
+}
+
+.about-watermark {
+  color: transparent;
+  -webkit-text-stroke: 1.5px rgba(139, 92, 246, 0.12);
+}

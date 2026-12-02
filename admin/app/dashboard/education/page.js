@@ -177,7 +177,7 @@ export default function EducationPage() {
                                 <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
                                     <Field label="Degree or qualification" name="degree" value={form.degree} onChange={handleChange} required placeholder="B.Tech in Information Technology" />
                                     <Field label="Institution" name="institution" value={form.institution} onChange={handleChange} required placeholder="University or school" />
-                                    <Field label="Location" name="location" value={form.location} onChange={handleChange} placeholder="Lucknow, India" />
+                                    <Field label="Location" name="location" value={form.location} onChange={handleChange} placeholder="Noida, India" />
                                     <Field label="Start date" name="startDate" type="month" value={form.startDate} onChange={handleChange} required />
                                     <Field label="End date" name="endDate" type="month" value={form.endDate} onChange={handleChange} disabled={form.current} required={!form.current} />
                                     <label className="flex items-center gap-3 self-end rounded-lg border border-slate-700 px-3 py-2.5 text-sm text-slate-200">
