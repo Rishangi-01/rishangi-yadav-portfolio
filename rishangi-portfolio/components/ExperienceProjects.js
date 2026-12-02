@@ -580,7 +580,7 @@ function ProjectsColumn({ projects }) {
                     },
                 }}
                 defer
-                className="experience-scroll-area max-h-[640px] px-2 py-5"
+                className="experience-scroll-area max-h-[680px] px-4 py-8 sm:px-6"
             >
 
                 <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
@@ -614,7 +614,7 @@ function ProjectsColumn({ projects }) {
 
 function ProjectCard({ project, index }) {
     return (
-        <CometCard>
+        <CometCard rotateDepth={8} translateDepth={6}>
             <motion.article
                 initial={{
                     opacity: 0,
