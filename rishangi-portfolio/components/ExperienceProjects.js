@@ -248,16 +248,13 @@ export default function ExperienceProjects() {
             </div>
 
             <div className="relative mx-auto max-w-[1500px] px-5 sm:px-8 lg:px-10">
-                <div className="grid grid-cols-1 gap-8 lg:grid-cols-[0.88fr_1.12fr] lg:gap-4 xl:gap-4">
+                <div className="grid grid-cols-1 gap-14 lg:gap-16">
 
                     {/* =================================================
               EXPERIENCE
           ================================================= */}
 
                     <ExperienceColumn experiences={experiences} />
-
-                    {/* Vertical separator desktop */}
-                    <div className="absolute left-[44%] top-0 hidden h-full w-px bg-gradient-to-b from-transparent via-[var(--border)] to-transparent lg:block" />
 
                     {/* =================================================
               PROJECTS
@@ -311,7 +308,7 @@ function ExperienceColumn({ experiences }) {
                     },
                 }}
                 defer
-                className="experience-scroll-area h-[590px] pr-5 sm:h-[600px]"
+                className="experience-scroll-area max-h-[600px] pr-5"
             >
                 {/* Timeline */}
                 <div className="relative ml-1 pb-8">
@@ -539,7 +536,8 @@ function ProjectsColumn({ projects }) {
                 duration: 0.7,
                 ease: [0.22, 1, 0.36, 1],
             }}
-            className="xl:px-3 lg:px-3"
+            id="projects"
+            className="scroll-mt-24 border-t border-[var(--border)] pt-14 lg:pt-16"
         >
             {/* Heading */}
 
@@ -582,10 +580,10 @@ function ProjectsColumn({ projects }) {
                     },
                 }}
                 defer
-                className="experience-scroll-area h-[590px] px-2 sm:h-[600px] py-5"
+                className="experience-scroll-area max-h-[640px] px-2 py-5"
             >
 
-                <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 xl:grid-cols-3">
+                <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
                     {projects.map((project, index) => (
                         <ProjectCard
                             key={project.title}

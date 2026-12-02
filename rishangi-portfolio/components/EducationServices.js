@@ -107,7 +107,7 @@ export default function EducationServices() {
 
 
       <div className="relative mx-auto max-w-[1500px] px-5 sm:px-8 lg:px-10">
-        <div className="grid grid-cols-1 lg:grid-cols-[0.9fr_1.45fr_0.9fr]">
+        <div className="grid grid-cols-1">
 
 
           <EducationColumn education={education} />
@@ -135,7 +135,7 @@ function EducationColumn({ education }) {
         duration: 0.7,
         ease: [0.22, 1, 0.36, 1],
       }}
-      className="border-b border-[var(--border)] pb-12 lg:border-b-0 lg:border-r lg:pr-8 lg:pb-0 xl:pr-10"
+      className="border-b border-[var(--border)] pb-14 lg:pb-16"
     >
 
       <SectionHeading
@@ -172,7 +172,7 @@ function EducationColumn({ education }) {
             },
           }}
           defer
-          className="experience-scroll-area h-[390px] pr-5 sm:h-[400px]"
+          className="experience-scroll-area max-h-[400px] pr-5"
         >
           <div className="space-y-12">
             {education.map((item, index) => (
@@ -263,7 +263,8 @@ function ServicesColumn({ services }) {
         duration: 0.7,
         ease: [0.22, 1, 0.36, 1],
       }}
-      className="border-b border-[var(--border)] py-12 lg:border-b-0 lg:border-r lg:px-7 xl:px-8"
+      id="services"
+      className="scroll-mt-24 border-b border-[var(--border)] py-14 lg:py-16"
     >
       <SectionHeading
         eyebrow="Services"
@@ -274,7 +275,7 @@ function ServicesColumn({ services }) {
       {services.length === 0 ? (
         <p className="mt-7 text-sm text-(--muted)">No services published yet.</p>
       ) : (
-        <div className="mt-7 grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-3">
+        <div className="mt-7 grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
           {services.map((service, index) => (
             <ServiceCard
               key={service._id}
@@ -384,7 +385,8 @@ function CertificationColumn({ certifications }) {
         duration: 0.7,
         ease: [0.22, 1, 0.36, 1],
       }}
-      className="pt-12 lg:pl-7 lg:pt-0 xl:pl-8"
+      id="certifications"
+      className="scroll-mt-24 pt-14 lg:pt-16"
     >
       <SectionHeading
         eyebrow="Certifications"
@@ -404,7 +406,7 @@ function CertificationColumn({ certifications }) {
           },
         }}
         defer
-        className="experience-scroll-area h-[390px] pr-5 sm:h-[400px]"
+        className="experience-scroll-area max-h-[400px] pr-5"
       >
 
         <div className="space-y-4">

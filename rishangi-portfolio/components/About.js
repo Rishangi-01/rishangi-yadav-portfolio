@@ -87,9 +87,9 @@ export default function About() {
       <div className="pointer-events-none absolute -right-40 bottom-0 h-96 w-96 rounded-full bg-[var(--primary-light)]/10 blur-[130px]" />
 
       <div className="relative mx-auto max-w-8xl lg:px-8">
-        <div className="grid grid-cols-1 gap-6 xl:grid-cols-11 xl:gap-6">
+        <div className="grid grid-cols-1 gap-14 lg:gap-16">
 
-          <div className="lg:col-span-6 col-span-6 animate-about xl:flex lg:flex gap-5">
+          <div className="animate-about gap-8 lg:flex lg:items-center lg:justify-between">
             <div className="grid grid-cols-1 gap-3 md:grid-cols-[1fr_180px] lg:grid-cols-[1fr_185px]">
 
               <div className="order-2 md:order-1">
@@ -133,7 +133,7 @@ export default function About() {
               </div>
             </div>
 
-            <div className="mt-8 grid lg:grid-cols-1 grid-cols-2 gap-4">
+            <div className="mt-8 grid grid-cols-2 gap-4 lg:mt-0 lg:w-[260px] lg:shrink-0 lg:grid-cols-1">
               {stats.map((stat, index) => {
                 const Icon = stat.icon;
 
@@ -163,7 +163,7 @@ export default function About() {
             </div>
           </div>
 
-          <div className="lg:col-span-5 col-span-6 animate-skills">
+          <div id="skills" className="animate-skills scroll-mt-24 border-t border-[var(--border)] pt-14 lg:pt-16">
             <div className="mb-7">
               <p className="mb-2 text-sm font-bold uppercase tracking-[0.16em] text-[var(--primary-light)]">
                 My Skills
