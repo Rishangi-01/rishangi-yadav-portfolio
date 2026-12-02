@@ -18,7 +18,13 @@ import {
 } from "react-icons/fa";
 
 import { motion } from "motion/react";
-import { FloatingTechIcons, Typewriter, useHeroPointer } from "./HeroEffects";
+import {
+  AnimatedGreeting,
+  AnimatedName,
+  FloatingTechIcons,
+  Typewriter,
+  useHeroPointer,
+} from "./HeroEffects";
 
 const ROLES = [
   "MERN Stack Developer",
@@ -151,32 +157,17 @@ export default function SectionHero() {
         <div className="relative z-10">
           {/* Small intro */}
 
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7 }}
-            className="mb-4 text-lg font-medium text-[var(--hero-muted)] sm:text-xl"
-          >
-            Hello, I&apos;m
-          </motion.div>
+          <div className="mb-4 text-lg font-medium text-[var(--hero-muted)] sm:text-xl">
+            <AnimatedGreeting />
+          </div>
 
           {/* Name */}
 
-          <motion.h1
-            initial={{ opacity: 0, y: 35 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{
-              duration: 0.8,
-              delay: 0.1,
-              ease: "easeOut",
-            }}
-            className="text-[46px] font-bold leading-[1.05] tracking-[-2px] text-[var(--hero-text)] sm:text-6xl md:text-7xl lg:text-[64px] xl:text-[72px]"
+          <h1
+            className="text-[46px] font-bold leading-[1.05] tracking-[-2px] text-[var(--hero-text)] [perspective:600px] sm:text-6xl md:text-7xl lg:text-[64px] xl:text-[72px]"
           >
-            Rishangi{" "}
-            <span className="hero-gradient-text">
-              Yadav
-            </span>
-          </motion.h1>
+            <AnimatedName firstName="Rishangi" lastName="Yadav" />
+          </h1>
 
           {/* Role */}
 

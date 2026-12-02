@@ -32,7 +32,7 @@ import {
 const FLOATING_ICONS = [
   { Icon: SiReact, color: "#61DAFB", top: "14%", left: "6%", size: 38, depth: 18, duration: 7, rotate: 360, mobile: true },
   { Icon: SiJavascript, color: "#F7DF1E", top: "90%", left: "26%", size: 32, depth: 26, duration: 6, rotate: 18, mobile: true },
-  { Icon: SiTypescript, color: "#3178C6", top: "8%", left: "34%", size: 34, depth: 14, duration: 8, rotate: -20, mobile: true },
+  { Icon: SiTypescript, color: "#3178C6", top: "8%", left: "34%", size: 34, depth: 14, duration: 8, rotate: -20 },
   { Icon: SiNodedotjs, color: "#5FA04E", top: "22%", left: "56%", size: 40, depth: 22, duration: 7.5, rotate: 14 },
   { Icon: SiExpress, color: "currentColor", top: "9%", left: "74%", size: 30, depth: 12, duration: 6.5, rotate: -16, mobile: true },
   { Icon: SiMongodb, color: "#47A248", top: "82%", left: "46%", size: 34, depth: 20, duration: 8.5, rotate: 22, mobile: true },
@@ -41,7 +41,7 @@ const FLOATING_ICONS = [
   { Icon: SiCss, color: "#663399", top: "48%", left: "3%", size: 28, depth: 24, duration: 7.8, rotate: -18 },
   { Icon: SiNextdotjs, color: "currentColor", top: "88%", left: "88%", size: 32, depth: 18, duration: 8, rotate: 16, mobile: true },
   { Icon: SiRedux, color: "#764ABC", top: "52%", left: "48%", size: 26, depth: 28, duration: 6.8, rotate: -24 },
-  { Icon: SiGit, color: "#F05032", top: "30%", left: "93%", size: 28, depth: 14, duration: 7.2, rotate: 20 },
+  { Icon: SiGit, color: "#F05032", top: "30%", left: "90%", size: 28, depth: 14, duration: 7.2, rotate: 20, mobile: true },
 ];
 
 export function FloatingTechIcons({ pointerX, pointerY }) {
@@ -127,6 +127,101 @@ export function useHeroPointer() {
   };
 
   return { pointerX, pointerY, handlePointerMove, handlePointerLeave };
+}
+
+/* =========================================================
+   GREETING: "Hello, I'm" + waving hand
+========================================================= */
+
+export function AnimatedGreeting() {
+  const reduceMotion = useReducedMotion();
+  const words = ["Hello,", "I'm"];
+
+  return (
+    <span className="inline-flex items-center gap-2">
+      {words.map((word, index) => (
+        <motion.span
+          key={word}
+          initial={reduceMotion ? false : { opacity: 0, y: 14, filter: "blur(6px)" }}
+          animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+          transition={{ duration: 0.5, delay: 0.1 + index * 0.15, ease: "easeOut" }}
+          className="inline-block"
+        >
+          {word}
+        </motion.span>
+      ))}
+
+      <motion.span
+        aria-hidden="true"
+        initial={reduceMotion ? false : { opacity: 0, scale: 0 }}
+        animate={
+          reduceMotion
+            ? { opacity: 1 }
+            : { opacity: 1, scale: 1, rotate: [0, 18, -8, 18, -4, 12, 0] }
+        }
+        transition={{
+          opacity: { duration: 0.3, delay: 0.45 },
+          scale: { type: "spring", stiffness: 300, damping: 12, delay: 0.45 },
+          rotate: { duration: 1.6, delay: 0.7, repeat: Infinity, repeatDelay: 2.5 },
+        }}
+        style={{ transformOrigin: "70% 80%" }}
+        className="inline-block"
+      >
+        👋
+      </motion.span>
+    </span>
+  );
+}
+
+/* =========================================================
+   NAME: letters drop in one by one, then bounce on hover
+========================================================= */
+
+export function AnimatedName({ firstName, lastName }) {
+  const reduceMotion = useReducedMotion();
+  const letters = firstName.split("");
+  const lastNameDelay = 0.35 + letters.length * 0.05;
+
+  return (
+    <>
+      {/* Screen readers read the name once, not letter by letter */}
+      <span className="sr-only">{`${firstName} ${lastName}`}</span>
+
+      <span aria-hidden="true" className="inline-block whitespace-nowrap">
+        {letters.map((letter, index) => (
+          <motion.span
+            key={index}
+            initial={reduceMotion ? false : { opacity: 0, y: 50, rotateX: -90, filter: "blur(8px)" }}
+            animate={{ opacity: 1, y: 0, rotateX: 0, filter: "blur(0px)" }}
+            whileHover={reduceMotion ? undefined : { y: -10, color: "#a78bfa", transition: { type: "spring", stiffness: 400, damping: 10 } }}
+            transition={{ type: "spring", stiffness: 220, damping: 16, delay: 0.35 + index * 0.05 }}
+            className="inline-block cursor-default"
+            style={{ transformOrigin: "50% 100%" }}
+          >
+            {letter}
+          </motion.span>
+        ))}
+      </span>{" "}
+      <motion.span
+        aria-hidden="true"
+        initial={reduceMotion ? false : { opacity: 0, scale: 0.6, filter: "blur(10px)" }}
+        animate={{ opacity: 1, scale: 1, filter: "blur(0px)" }}
+        whileHover={reduceMotion ? undefined : { scale: 1.06, rotate: -2 }}
+        transition={{ type: "spring", stiffness: 180, damping: 14, delay: lastNameDelay }}
+        className="relative inline-block cursor-default"
+      >
+        <span className="hero-gradient-text">{lastName}</span>
+
+        {/* Underline that draws itself after the name appears */}
+        <motion.span
+          initial={reduceMotion ? false : { scaleX: 0 }}
+          animate={{ scaleX: 1 }}
+          transition={{ duration: 0.7, delay: lastNameDelay + 0.35, ease: [0.22, 1, 0.36, 1] }}
+          className="absolute -bottom-1 left-0 h-[4px] w-full origin-left rounded-full bg-gradient-to-r from-purple-500 via-blue-500 to-purple-500 sm:h-[5px]"
+        />
+      </motion.span>
+    </>
+  );
 }
 
 /* =========================================================
