@@ -506,7 +506,7 @@ function ProjectsColumn({ projects }) {
                 ease: [0.22, 1, 0.36, 1],
             }}
             id="projects"
-            className="scroll-mt-24 border-t border-[var(--border)] pt-14 lg:pt-16"
+            className="scroll-mt-24 pt-14 lg:pt-16"
         >
             {/* Heading */}
 

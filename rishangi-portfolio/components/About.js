@@ -368,7 +368,7 @@ export default function About() {
             </div>
           </div>
 
-          <div id="skills" className="scroll-mt-24 border-t border-[var(--border)] pt-14 lg:pt-16">
+          <div id="skills" className="scroll-mt-24 pt-14 lg:pt-16">
             <motion.div
               initial={reduceMotion ? false : "hidden"}
               whileInView="show"

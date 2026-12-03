@@ -188,7 +188,7 @@ export default function GithubContact() {
     return (
         <section
             id="contact"
-            className="relative overflow-hidden border-t border-[var(--border)] py-16 sm:py-20 lg:py-18"
+            className="relative overflow-hidden py-16 sm:py-20 lg:py-18"
         >
             {/* =====================================================
           BACKGROUND EFFECTS

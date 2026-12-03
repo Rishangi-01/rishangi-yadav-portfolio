@@ -73,7 +73,7 @@ export default function EducationServices() {
   return (
     <section
       id="education"
-      className="relative overflow-hidden border-y border-[var(--border)] py-16 sm:py-20 lg:py-24"
+      className="relative overflow-hidden py-16 sm:py-20 lg:py-24"
     >
 
       <SectionBackground watermark="LEARN" flip />
@@ -107,7 +107,7 @@ function EducationColumn({ education }) {
         duration: 0.7,
         ease: [0.22, 1, 0.36, 1],
       }}
-      className="border-b border-[var(--border)] pb-14 lg:pb-16"
+      className="pb-14 lg:pb-16"
     >
 
       <SectionHeading
@@ -236,7 +236,7 @@ function ServicesColumn({ services }) {
         ease: [0.22, 1, 0.36, 1],
       }}
       id="services"
-      className="scroll-mt-24 border-b border-[var(--border)] py-14 lg:py-16"
+      className="scroll-mt-24 py-14 lg:py-16"
     >
       <SectionHeading
         eyebrow="Services"
@@ -247,7 +247,7 @@ function ServicesColumn({ services }) {
       {services.length === 0 ? (
         <p className="mt-7 text-sm text-(--muted)">No services published yet.</p>
       ) : (
-        <div className="mt-7 grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
+        <div className="mt-2 grid grid-cols-1 gap-6 sm:grid-cols-2 xl:grid-cols-4">
           {services.map((service, index) => (
             <ServiceCard
               key={service._id}
@@ -266,83 +266,82 @@ function ServiceCard({ service, index }) {
   const Icon = serviceIcons[service.icon] || Code2;
   const color = serviceColors[index % serviceColors.length];
 
+  // Spotlight that follows the mouse inside the card
+  const handleMouseMove = (event) => {
+    const rect = event.currentTarget.getBoundingClientRect();
+    event.currentTarget.style.setProperty("--spot-x", `${event.clientX - rect.left}px`);
+    event.currentTarget.style.setProperty("--spot-y", `${event.clientY - rect.top}px`);
+  };
+
   return (
-    <CometCard>
+    <motion.article
+      initial={{ opacity: 0, y: 40 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, amount: 0.2 }}
+      transition={{ duration: 0.6, delay: index * 0.1, ease: [0.22, 1, 0.36, 1] }}
+      whileHover={{ y: -8 }}
+      onMouseMove={handleMouseMove}
+      className="service-card group relative flex h-full flex-col overflow-hidden rounded-2xl border border-[var(--primary)]/20 bg-[var(--primary)]/[0.04] p-6 backdrop-blur-sm transition-[border-color,box-shadow] duration-300 hover:z-10 hover:border-purple-500/60 hover:shadow-[0_20px_50px_rgba(124,58,237,0.18)]"
+    >
+      {/* Mouse spotlight */}
+      <div className="pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-300 group-hover:opacity-100 [background:radial-gradient(320px_circle_at_var(--spot-x,50%)_var(--spot-y,0%),rgba(139,92,246,0.14),transparent_65%)]" />
+
+      {/* Big faded number */}
+      <span className="pointer-events-none absolute right-5 top-3 select-none font-mono text-5xl font-black text-purple-400/10 transition-colors duration-300 group-hover:text-purple-400/25">
+        {String(index + 1).padStart(2, "0")}
+      </span>
+
+      {/* Icon */}
       <motion.div
-        initial={{
-          opacity: 0,
-          y: 25,
-        }}
-        whileInView={{
-          opacity: 1,
-          y: 0,
-        }}
-        viewport={{
-          once: true,
-          amount: 0.2,
-        }}
-        transition={{
-          duration: 0.45,
-          delay: index * 0.08,
-        }}
-        whileHover={{
-          y: -5,
-        }}
-        className="group relative overflow-hidden rounded-xl border border-[var(--border)] p-4 backdrop-blur-sm transition-all duration-300 hover:border-purple-500/50 hover:shadow-[0_12px_35px_rgba(124,58,237,0.12)]"
+        initial={{ scale: 0, rotate: -30 }}
+        whileInView={{ scale: 1, rotate: 0 }}
+        viewport={{ once: true }}
+        transition={{ type: "spring", stiffness: 220, damping: 14, delay: 0.2 + index * 0.1 }}
+        className={`relative mb-5 flex h-12 w-12 items-center justify-center rounded-xl shadow-lg transition-transform duration-300 group-hover:-rotate-6 group-hover:scale-110 ${getIconColor(color)}`}
       >
-
-        <div className="pointer-events-none absolute -right-10 -top-10 h-24 w-24 rounded-full bg-purple-500/10 blur-2xl opacity-0 transition-opacity duration-500 group-hover:opacity-100" />
-
-
-        <motion.div
-          whileHover={{
-            scale: 1.08,
-            rotate: -4,
-          }}
-          transition={{
-            type: "spring",
-            stiffness: 300,
-            damping: 15,
-          }}
-          className={`
-          relative mb-3 flex h-9 w-9 items-center justify-center
-          rounded-lg shadow-lg
-          ${getIconColor(color)}
-        `}
-        >
-          <Icon
-            size={19}
-            strokeWidth={1.8}
-            className="text-white"
-          />
-        </motion.div>
-
-
-        <h3 className="relative text-sm font-bold">
-          {service.title}
-        </h3>
-
-
-        <p className="relative mt-1.5 text-[11px] leading-[1.45] sm:text-xs">
-          {service.description}
-        </p>
-
-        {service.features?.length > 0 && (
-          <ul className="relative mt-2 space-y-1 text-[11px] leading-[1.45] text-(--muted)">
-            {service.features.map((feature, featureIndex) => (
-              <li key={`${service._id}-${featureIndex}`}>{feature}</li>
-            ))}
-          </ul>
-        )}
-
-
-        <motion.div
-          initial={{ width: 0 }}
-          whileHover={{ width: "45%" }}
-          className="absolute bottom-0 left-0 h-[2px] bg-gradient-to-r from-purple-500 to-blue-500"
-        />
+        <Icon size={22} strokeWidth={1.8} className="text-white" />
       </motion.div>
-    </CometCard>
+
+      <h3 className="relative text-base font-bold leading-snug sm:text-lg">
+        {service.title}
+      </h3>
+
+      <p className="relative mt-2 text-sm leading-6 text-[var(--muted)]">
+        {service.description}
+      </p>
+
+      {service.features?.length > 0 && (
+        <ul className="relative mt-5 space-y-2.5 border-t border-[var(--primary)]/15 pt-5">
+          {service.features.map((feature, featureIndex) => (
+            <motion.li
+              key={`${service._id}-${featureIndex}`}
+              initial={{ opacity: 0, x: -10 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.4, delay: 0.3 + featureIndex * 0.06 }}
+              className="flex items-start gap-2.5 text-[13px] leading-5"
+            >
+              <span className="mt-0.5 flex h-4 w-4 shrink-0 items-center justify-center rounded-full bg-purple-500/15 text-[10px] font-bold text-purple-400">
+                ✓
+              </span>
+              <span>{feature}</span>
+            </motion.li>
+          ))}
+        </ul>
+      )}
+
+      {/* Push CTA to the bottom so all cards line up */}
+      <a
+        href="#contact"
+        className="relative mt-auto inline-flex items-center gap-2 pt-6 text-sm font-semibold text-[var(--primary-light)]"
+      >
+        Let&apos;s talk
+        <span className="transition-transform duration-300 group-hover:translate-x-1.5">→</span>
+      </a>
+
+      {/* Bottom gradient bar */}
+      <span className="absolute bottom-0 left-0 h-[3px] w-0 bg-gradient-to-r from-purple-500 via-fuchsia-500 to-blue-500 transition-all duration-500 group-hover:w-full" />
+    </motion.article>
   );
 }
 
