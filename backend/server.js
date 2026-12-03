@@ -21,12 +21,28 @@ const PORT = process.env.PORT || 5001;
 // Behind Vercel's proxy: makes req.protocol "https" so upload URLs are correct.
 app.set('trust proxy', 1);
 
+// CLIENT_URL / ADMIN_URL may hold several comma-separated URLs
+// (e.g. "https://a.vercel.app, https://my-domain.com"). Trailing "/" is ignored.
+const toOrigins = (value) =>
+  (value || '')
+    .split(',')
+    .map((url) => url.trim().replace(/\/+$/, ''))
+    .filter(Boolean);
+
+const allowedOrigins = new Set([
+  ...toOrigins(process.env.CLIENT_URL),
+  ...toOrigins(process.env.ADMIN_URL),
+  'http://localhost:3000',
+  'http://localhost:3001',
+]);
+
 app.use(
   cors({
-    origin: [
-      process.env.CLIENT_URL || 'http://localhost:3000',
-      process.env.ADMIN_URL || 'http://localhost:3001',
-    ],
+    origin(origin, callback) {
+      // No Origin header = same-origin request, curl, server-side fetch: allow.
+      if (!origin || allowedOrigins.has(origin)) return callback(null, true);
+      return callback(null, false);
+    },
     credentials: true,
   })
 );
