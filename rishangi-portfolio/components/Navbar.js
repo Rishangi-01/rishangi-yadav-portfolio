@@ -7,7 +7,7 @@ import {
   ArrowUpRight,
 } from "lucide-react";
 
-import { motion, AnimatePresence } from "motion/react";
+import { motion, AnimatePresence, useScroll, useSpring } from "motion/react";
 
 import Logo from "./Logo";
 import ThemeToggle from "./ThemeToggle";
@@ -25,6 +25,8 @@ const navItems = [
 
 export default function Navbar() {
   const [mobileOpen, setMobileOpen] = useState(false);
+  const { scrollYProgress } = useScroll();
+  const progress = useSpring(scrollYProgress, { stiffness: 120, damping: 25, mass: 0.3 });
 
   const scrollToSection = (item) => {
     const id = item.toLowerCase();
@@ -141,6 +143,13 @@ export default function Navbar() {
           </div>
 
         </div>
+
+        {/* Scroll progress bar */}
+        <motion.div
+          aria-hidden="true"
+          style={{ scaleX: progress }}
+          className="absolute inset-x-0 bottom-0 h-[2px] origin-left bg-gradient-to-r from-purple-500 via-fuchsia-500 to-blue-500"
+        />
 
         {/* Mobile menu */}
 

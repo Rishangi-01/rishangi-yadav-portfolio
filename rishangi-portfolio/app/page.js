@@ -11,6 +11,7 @@ import {
 import { motion } from "motion/react";
 
 import Navbar from "@/components/Navbar";
+import Footer from "@/components/Footer";
 import SectionHeading from "@/components/SectionHeading";
 import { FaEnvelope, FaGithub, FaLinkedin } from "react-icons/fa";
 import SectionHero from "@/components/SectionHero";
@@ -52,9 +53,7 @@ export default function Home() {
       {/* <ServicesSection /> */}
 
 
-      <footer className="border-t border-slate-800 px-5 py-8 text-center text-sm text-slate-500">
-        © 2026 Rishangi. All rights reserved.
-      </footer>
+      <Footer />
 
     </main>
   );

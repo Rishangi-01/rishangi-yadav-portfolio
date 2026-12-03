@@ -6,7 +6,7 @@ const HEXAGON = "M24 3 L42.2 13.5 L42.2 34.5 L24 45 L5.8 34.5 L5.8 13.5 Z";
 
 /* "RY" monogram in a gradient hexagon + "Rishangi" wordmark.
    The hexagon border draws itself on load, then a glow orbits it. */
-export default function Logo({ showText = true }) {
+export default function Logo({ showText = true, textClassName = "text-white" }) {
   const reduceMotion = useReducedMotion();
 
   return (
@@ -86,7 +86,7 @@ export default function Logo({ showText = true }) {
 
       {showText && (
         <span className="flex flex-col items-start leading-none">
-          <span className="text-xl font-bold tracking-wide text-white">
+          <span className={`text-xl font-bold tracking-wide ${textClassName}`}>
             Rishangi
             <span className="hero-gradient-text">.</span>
           </span>

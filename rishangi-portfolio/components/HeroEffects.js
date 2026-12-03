@@ -77,7 +77,7 @@ function FloatingIcon({ item, index, pointerX, pointerY, reduceMotion }) {
   return (
     <motion.div
       style={{ top, left, x, y }}
-      className={`absolute ${mobile ? "block" : "hidden md:block"}`}
+      className={`absolute ${mobile ? "" : "opacity-60 md:opacity-100"}`}
     >
       <motion.div
         initial={{ opacity: 0, scale: 0.4 }}

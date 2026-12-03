@@ -339,11 +339,39 @@ export default function SectionHero() {
 
         <div className="relative z-10 mx-auto flex h-[510px] w-full max-w-[600px] items-center justify-center lg:h-[100%]">
 
-          <img
-            src="/images/ri.png"
-            alt="Rishangi Yadav"
-            className="h-full w-full object-contain drop-shadow-[0_20px_50px_rgba(0,0,0,0.35)]"
+          {/* Pulsing glow behind the photo */}
+          <motion.div
+            aria-hidden="true"
+            animate={{ scale: [1, 1.12, 1], opacity: [0.35, 0.6, 0.35] }}
+            transition={{ duration: 5, repeat: Infinity, ease: "easeInOut" }}
+            className="absolute left-1/2 top-1/2 h-[70%] w-[70%] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(circle,_rgba(139,92,246,0.45),_rgba(59,130,246,0.2)_45%,_transparent_70%)] blur-2xl"
           />
+
+          {/* Slow rotating dashed orbit */}
+          <motion.div
+            aria-hidden="true"
+            animate={{ rotate: 360 }}
+            transition={{ duration: 40, repeat: Infinity, ease: "linear" }}
+            className="absolute left-1/2 top-1/2 aspect-square w-[82%] max-w-[480px] -translate-x-1/2 -translate-y-1/2 rounded-full border border-dashed border-purple-400/25"
+          >
+            <span className="absolute -top-1.5 left-1/2 h-3 w-3 -translate-x-1/2 rounded-full bg-purple-500 shadow-[0_0_14px_rgba(168,85,247,0.9)]" />
+            <span className="absolute -bottom-1 left-1/4 h-2 w-2 rounded-full bg-blue-400 shadow-[0_0_10px_rgba(96,165,250,0.9)]" />
+          </motion.div>
+
+          <motion.div
+            initial={{ opacity: 0, y: 60, scale: 0.92 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            transition={{ duration: 0.9, delay: 0.3, ease: [0.22, 1, 0.36, 1] }}
+            className="relative h-full w-full"
+          >
+            <motion.img
+              src="/images/ri.png"
+              alt="Rishangi Yadav"
+              animate={{ y: [0, -12, 0] }}
+              transition={{ duration: 5, repeat: Infinity, ease: "easeInOut", delay: 1.2 }}
+              className="h-full w-full object-contain drop-shadow-[0_20px_50px_rgba(0,0,0,0.35)]"
+            />
+          </motion.div>
 
         </div>
       </div>

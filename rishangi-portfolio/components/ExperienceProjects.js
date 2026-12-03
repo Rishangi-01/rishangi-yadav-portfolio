@@ -15,6 +15,7 @@ import { FaArrowRight, FaGithub } from "react-icons/fa";
 import { OverlayScrollbarsComponent } from "overlayscrollbars-react";
 import "overlayscrollbars/overlayscrollbars.css";
 import { API_URL } from "@/lib/api";
+import { SectionBackground, SectionTitle } from "@/components/SectionDecor";
 
 /* =========================================================
    EXPERIENCE DATA
@@ -217,35 +218,7 @@ export default function ExperienceProjects() {
             id="experience"
             className="relative overflow-hidden py-16 sm:py-20 lg:py-8"
         >
-            {/* Background glow */}
-            <div className="pointer-events-none absolute inset-0 overflow-hidden">
-                <motion.div
-                    animate={{
-                        opacity: [0.15, 0.3, 0.15],
-                        scale: [1, 1.12, 1],
-                    }}
-                    transition={{
-                        duration: 6,
-                        repeat: Infinity,
-                        ease: "easeInOut",
-                    }}
-                    className="absolute -left-40 top-20 h-[400px] w-[400px] rounded-full bg-purple-600/10 blur-[120px]"
-                />
-
-                <motion.div
-                    animate={{
-                        opacity: [0.1, 0.25, 0.1],
-                        scale: [1, 1.15, 1],
-                    }}
-                    transition={{
-                        duration: 8,
-                        repeat: Infinity,
-                        ease: "easeInOut",
-                        delay: 2,
-                    }}
-                    className="absolute -right-40 bottom-0 h-[450px] w-[450px] rounded-full bg-blue-600/10 blur-[130px]"
-                />
-            </div>
+            <SectionBackground watermark="WORK" />
 
             <div className="relative mx-auto max-w-[1500px] px-5 sm:px-8 lg:px-10">
                 <div className="grid grid-cols-1 gap-14 lg:gap-16">
@@ -284,15 +257,7 @@ function ExperienceColumn({ experiences }) {
             className="relative min-w-0"
         >
             {/* Section heading */}
-            <div className="mb-8">
-                <p className="mb-2 text-sm font-bold uppercase tracking-[0.16em] text-[var(--primary-light)]">
-                    My Journey
-                </p>
-
-                <h2 className="text-3xl font-bold tracking-tight sm:text-4xl">
-                    Experience
-                </h2>
-            </div>
+            <SectionTitle eyebrow="My Journey" title="Work Experience" highlight="Experience" />
 
             {/* FIXED HEIGHT EXPERIENCE AREA */}
             <OverlayScrollbarsComponent
@@ -427,8 +392,12 @@ function ExperienceItem({ experience, index }) {
                 )}
             </motion.div>
 
-            {/* Year */}
-            <div className="pl-[24px]">
+            {/* Card */}
+            <motion.div
+                whileHover={{ y: -4 }}
+                transition={{ type: "spring", stiffness: 300, damping: 20 }}
+                className="ml-[24px] rounded-2xl border border-[var(--primary)]/20 bg-[var(--primary)]/[0.04] p-5 backdrop-blur-sm transition-[border-color,box-shadow] duration-300 hover:border-purple-500/50 hover:shadow-[0_15px_40px_rgba(139,92,246,0.15)] sm:p-6"
+            >
                 <p className="mb-2 text-base font-semibold text-[var(--primary-light)]">
                     {experience.year}
                 </p>
@@ -517,7 +486,7 @@ function ExperienceItem({ experience, index }) {
                         </motion.li>
                     ))}
                 </ul>
-            </div>
+            </motion.div>
         </motion.div>
     );
 }
@@ -542,15 +511,7 @@ function ProjectsColumn({ projects }) {
             {/* Heading */}
 
             <div className="mb-8 flex items-end justify-between gap-4">
-                <div>
-                    <p className="mb-2 text-sm font-bold uppercase tracking-[0.16em] text-[var(--primary-light)]">
-                        Featured Projects
-                    </p>
-
-                    <h2 className="text-3xl font-bold tracking-tight sm:text-4xl">
-                        My Projects Work
-                    </h2>
-                </div>
+                <SectionTitle eyebrow="Featured Projects" title="My Projects Work" highlight="Projects" className="!mb-0" />
 
                 {/* <Link
                     href="/projects"

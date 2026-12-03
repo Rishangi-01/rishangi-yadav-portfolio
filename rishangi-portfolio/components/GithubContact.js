@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { SectionBackground, SectionTitle } from "@/components/SectionDecor";
 import { motion } from "motion/react";
 import Link from "next/link";
 
@@ -193,35 +194,7 @@ export default function GithubContact() {
           BACKGROUND EFFECTS
       ===================================================== */}
 
-            <div className="pointer-events-none absolute inset-0 overflow-hidden">
-                <motion.div
-                    animate={{
-                        scale: [1, 1.15, 1],
-                        opacity: [0.07, 0.15, 0.07],
-                        x: [0, 40, 0],
-                    }}
-                    transition={{
-                        duration: 9,
-                        repeat: Infinity,
-                        ease: "easeInOut",
-                    }}
-                    className="absolute -left-40 top-20 h-[400px] w-[400px] rounded-full bg-purple-600 blur-[130px]"
-                />
-
-                <motion.div
-                    animate={{
-                        scale: [1.1, 1, 1.1],
-                        opacity: [0.05, 0.14, 0.05],
-                        x: [0, -40, 0],
-                    }}
-                    transition={{
-                        duration: 10,
-                        repeat: Infinity,
-                        ease: "easeInOut",
-                    }}
-                    className="absolute -right-40 bottom-0 h-[450px] w-[450px] rounded-full bg-blue-600 blur-[140px]"
-                />
-            </div>
+            <SectionBackground watermark="CONTACT" />
 
             {/* =====================================================
           MAIN CONTAINER
@@ -575,17 +548,13 @@ function ContactSection({
         ================================================= */}
 
                 <div>
-                    <p className="mb-2 text-xs font-bold uppercase tracking-[0.16em] sm:text-sm">
-                        Get In Touch
-                    </p>
-
-                    <h2 className="text-2xl font-bold tracking-tight sm:text-3xl">
-                        Let's Work Together
-                    </h2>
-
-                    <p className="mt-2 text-sm leading-6">
-                        Have a project in mind? Let's build something amazing.
-                    </p>
+                    <SectionTitle
+                        eyebrow="Get In Touch"
+                        title="Let's Work Together"
+                        highlight="Together"
+                        description="Have a project in mind? Let's build something amazing."
+                        className="!mb-0"
+                    />
 
                     {/* Contact details */}
 

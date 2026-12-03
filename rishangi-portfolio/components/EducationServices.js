@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { motion } from "motion/react";
+import { SectionBackground, SectionTitle } from "@/components/SectionDecor";
 import { CometCard } from "@/components/ui/comet-card";
 
 import {
@@ -75,36 +76,7 @@ export default function EducationServices() {
       className="relative overflow-hidden border-y border-[var(--border)] py-16 sm:py-20 lg:py-24"
     >
 
-      <div className="pointer-events-none absolute inset-0 overflow-hidden">
-        <motion.div
-          animate={{
-            x: [0, 40, 0],
-            y: [0, -20, 0],
-            opacity: [0.08, 0.18, 0.08],
-          }}
-          transition={{
-            duration: 8,
-            repeat: Infinity,
-            ease: "easeInOut",
-          }}
-          className="absolute -left-32 top-20 h-80 w-80 rounded-full bg-purple-600 blur-[120px]"
-        />
-
-        <motion.div
-          animate={{
-            x: [0, -40, 0],
-            y: [0, 25, 0],
-            opacity: [0.05, 0.15, 0.05],
-          }}
-          transition={{
-            duration: 10,
-            repeat: Infinity,
-            ease: "easeInOut",
-          }}
-          className="absolute -right-32 bottom-0 h-96 w-96 rounded-full bg-blue-600 blur-[130px]"
-        />
-      </div>
-
+      <SectionBackground watermark="LEARN" flip />
 
       <div className="relative mx-auto max-w-[1500px] px-5 sm:px-8 lg:px-10">
         <div className="grid grid-cols-1">
@@ -463,17 +435,7 @@ function CertificationColumn({ certifications }) {
 
 
 function SectionHeading({ eyebrow, title }) {
-  return (
-    <div>
-      <p className="mb-2 text-[12px] font-bold uppercase tracking-[0.16em] text-[var(--primary-light)] sm:text-sm">
-        {eyebrow}
-      </p>
-
-      <h2 className="text-2xl font-bold tracking-tight sm:text-3xl">
-        {title}
-      </h2>
-    </div>
-  );
+  return <SectionTitle eyebrow={eyebrow} title={title} />;
 }
 
 
