@@ -2,12 +2,8 @@
 
 import {
   ArrowDown,
-  ArrowUpRight,
   Download,
-  Code2,
-  Database,
-  Smartphone,
-  Globe,
+  
 } from "lucide-react";
 
 import {
@@ -16,6 +12,7 @@ import {
   FaLinkedin,
   FaWhatsapp,
 } from "react-icons/fa";
+import { SiNextdotjs } from "react-icons/si";
 
 import { motion } from "motion/react";
 import {
@@ -226,14 +223,14 @@ export default function SectionHero() {
             />
 
             <TechItem
-              type="express"
-              name="Express.js"
+              type="next"
+              name="Next.js"
             />
 
-            <TechItem
+            {/* <TechItem
               type="mongo"
               name="MongoDB"
-            />
+            /> */}
           </motion.div>
 
           {/* Buttons */}
@@ -436,6 +433,13 @@ function TechItem({ type, name }) {
       <span className="flex h-6 w-6 items-center justify-center rounded-md bg-[#79c83d] text-[11px] font-bold text-[#17240e]">
         ⬡
       </span>
+    ),
+
+    next: (
+      <SiNextdotjs
+        aria-hidden="true"
+        className="h-6 w-6 text-[var(--hero-text)]"
+      />
     ),
 
     express: (
