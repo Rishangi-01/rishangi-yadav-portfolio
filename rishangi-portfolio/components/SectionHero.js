@@ -26,6 +26,10 @@ import {
   useHeroPointer,
 } from "./HeroEffects";
 
+// Google Drive "direct download" form of the shared resume link
+const RESUME_DOWNLOAD_URL =
+  "https://drive.google.com/uc?export=download&id=1_7CxFN2hJkgE9qZuwUTQDBkzKdUFxpad";
+
 const ROLES = [
   "MERN Stack Developer",
   "Full-Stack Developer",
@@ -288,7 +292,7 @@ export default function SectionHero() {
               duration: 0.7,
               delay: 0.9,
             }}
-            className="mt-7 flex items-center gap-5"
+            className="mt-7 flex flex-wrap items-center gap-5"
           >
             {socials.map(
               ({ icon: Icon, href, label }, index) => (
@@ -330,6 +334,23 @@ export default function SectionHero() {
                 </motion.a>
               )
             )}
+
+            {/* Resume download (Google Drive) */}
+            <motion.a
+              href={RESUME_DOWNLOAD_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              initial={{ opacity: 0, x: -10 }}
+              animate={{ opacity: 1, x: 0 }}
+              transition={{ delay: 1.35 }}
+              whileHover={{ y: -3, scale: 1.04 }}
+              whileTap={{ scale: 0.95 }}
+              className="hero-primary-button group relative ml-1 flex items-center gap-2 overflow-hidden rounded-full px-5 py-2.5 text-sm font-semibold text-white"
+            >
+              <span className="pointer-events-none absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-white/30 to-transparent transition-transform duration-700 group-hover:translate-x-full" />
+              <Download size={16} className="transition-transform duration-300 group-hover:translate-y-0.5" />
+              Download CV
+            </motion.a>
           </motion.div>
         </div>
 
