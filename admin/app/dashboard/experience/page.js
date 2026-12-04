@@ -5,7 +5,7 @@ import { BriefcaseBusiness, Edit3, Image as ImageIcon, MapPin, Plus, RefreshCw, 
 import Header from '@/components/Header';
 import Sidebar from '@/components/Sidebar';
 import ProtectedRoute from '@/components/ProtectedRoute';
-import { createExperience, deleteExperience, getExperiences, updateExperience, uploadProjectImage } from '@/lib/api';
+import { createExperience, deleteExperience, getExperiences, updateExperience, resolveImageUrl, uploadProjectImage } from '@/lib/api';
 
 const inputClass = 'w-full rounded-lg border border-slate-700 bg-slate-950/70 px-3 py-2.5 text-sm text-white outline-none transition focus:border-purple-500';
 
@@ -230,7 +230,7 @@ export default function ExperiencePage() {
                                         <div className="mt-3 flex items-center gap-3">
                                             <div className="flex h-14 w-14 shrink-0 items-center justify-center overflow-hidden rounded-full border border-slate-700 bg-slate-950 text-slate-500">
                                                 {logoPreview || form.logo ? (
-                                                    <img src={logoPreview || form.logo} alt="Company logo preview" className="h-full w-full object-cover" />
+                                                    <img src={logoPreview || resolveImageUrl(form.logo)} alt="Company logo preview" className="h-full w-full object-cover" />
                                                 ) : <ImageIcon size={20} />}
                                             </div>
                                             <p className="min-w-0 flex-1 truncate text-xs text-slate-400">
@@ -251,7 +251,7 @@ export default function ExperiencePage() {
                                                 </button>
                                             )}
                                         </div>
-                                        <p className="mt-1 text-xs text-slate-500">PNG, JPG, GIF, or WebP, up to 5 MB.</p>
+                                        <p className="mt-1 text-xs text-slate-500">PNG, JPG, GIF, or WebP, up to 4 MB.</p>
                                     </div>
                                     <label className="flex items-center gap-3 self-end rounded-lg border border-slate-700 px-3 py-2.5 text-sm text-slate-200">
                                         <input type="checkbox" name="current" checked={form.current} onChange={handleChange} className="h-4 w-4 accent-purple-600" />
@@ -275,7 +275,7 @@ export default function ExperiencePage() {
                                         <article key={experience._id} className="rounded-2xl border border-slate-800 bg-slate-900/70 p-5">
                                             <div className="flex items-start gap-4">
                                                 <div className="flex h-12 w-12 shrink-0 items-center justify-center overflow-hidden rounded-full border border-purple-500/40 bg-slate-950 text-purple-300">
-                                                    {experience.logo ? <img src={experience.logo} alt="" className="h-full w-full object-cover" /> : <BriefcaseBusiness size={20} />}
+                                                    {experience.logo ? <img src={resolveImageUrl(experience.logo)} alt="" className="h-full w-full object-cover" /> : <BriefcaseBusiness size={20} />}
                                                 </div>
                                                 <div className="min-w-0 flex-1">
                                                     <div className="flex flex-wrap items-start justify-between gap-3">

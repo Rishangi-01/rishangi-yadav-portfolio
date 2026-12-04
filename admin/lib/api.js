@@ -192,3 +192,14 @@ export async function uploadProjectImage(file) {
 }
 
 export default API_URL;
+
+// Images uploaded here are served by the backend at /api/uploads/<id>.
+// All backends share one database, so load them from the current API_URL
+// whatever host was saved (live, localhost, or none).
+const UPLOAD_PATH = /\/api\/uploads\/[a-f0-9]{24}$/i;
+
+export function resolveImageUrl(url) {
+  if (!url) return '';
+  const match = UPLOAD_PATH.exec(url);
+  return match ? `${API_URL}${match[0]}` : url;
+}

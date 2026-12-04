@@ -31,7 +31,10 @@ router.post('/project-image', protect, handleImageUpload, async (req, res, next)
       data: req.file.buffer,
     });
 
-    const imageUrl = `${req.protocol}://${req.get('host')}/api/uploads/${image._id}`;
+    // PUBLIC_API_URL lets a local backend (same database) save the live URL,
+    // so images uploaded from the local admin still work on the live site.
+    const baseUrl = (process.env.PUBLIC_API_URL || `${req.protocol}://${req.get('host')}`).replace(/\/+$/, '');
+    const imageUrl = `${baseUrl}/api/uploads/${image._id}`;
     res.status(201).json({ success: true, message: 'Image uploaded', data: { imageUrl } });
   } catch (error) {
     next(error);

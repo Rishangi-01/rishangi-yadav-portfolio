@@ -14,7 +14,7 @@ import { motion } from "motion/react";
 import { FaArrowRight, FaGithub } from "react-icons/fa";
 import { OverlayScrollbarsComponent } from "overlayscrollbars-react";
 import "overlayscrollbars/overlayscrollbars.css";
-import { API_URL } from "@/lib/api";
+import { API_URL, resolveImageUrl } from "@/lib/api";
 import { SectionBackground, SectionTitle } from "@/components/SectionDecor";
 
 /* =========================================================
@@ -97,7 +97,7 @@ function mapExperience(experience) {
     return {
         ...experience,
         year: [startDate, endDate].filter(Boolean).join(" – "),
-        logo: experience.logo || "",
+        logo: resolveImageUrl(experience.logo),
         href: experience.companyUrl || "",
         points: Array.isArray(experience.points) ? experience.points : [],
     };
@@ -191,7 +191,7 @@ export default function ExperienceProjects() {
         const loadProjects = async () => {
             try {
                 const response = await fetch(
-                    `${process.env.NEXT_PUBLIC_API_URL || "http://localhost:5001"}/api/projects`,
+                    `${API_URL}/api/projects`,
                     { cache: "no-store" }
                 );
                 const payload = await response.json();
@@ -199,6 +199,7 @@ export default function ExperienceProjects() {
                 if (response.ok && Array.isArray(payload.data) && payload.data.length > 0) {
                     setProjects(payload.data.map((project) => ({
                         ...project,
+                        image: resolveImageUrl(project.image) || "/images/projects/auth-system.jpg",
                         tech: project.technologies || [],
                         live: project.liveUrl || "#contact",
                         github: project.githubUrl || "#contact",

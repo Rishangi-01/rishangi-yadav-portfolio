@@ -5,7 +5,7 @@ import { Edit3, Image as ImageIcon, Plus, RefreshCw, Star, Trash2, X } from 'luc
 import Header from '@/components/Header';
 import Sidebar from '@/components/Sidebar';
 import ProtectedRoute from '@/components/ProtectedRoute';
-import { createProject, deleteProject, getProjects, updateProject, uploadProjectImage } from '@/lib/api';
+import { createProject, deleteProject, getProjects, updateProject, resolveImageUrl, uploadProjectImage } from '@/lib/api';
 
 const emptyProject = {
     title: '',
@@ -173,7 +173,7 @@ export default function ProjectsPage() {
                                 <div className="mb-5 flex items-center justify-between gap-3">
                                     <div>
                                         <h3 className="font-semibold text-white">{editingId ? 'Edit project' : 'Add project'}</h3>
-                                        <p className="mt-1 text-xs text-slate-500">Upload a JPG, PNG, GIF, or WebP image up to 5 MB.</p>
+                                        <p className="mt-1 text-xs text-slate-500">Upload a JPG, PNG, GIF, or WebP image up to 4 MB.</p>
                                     </div>
                                     {editingId && <button type="button" onClick={startCreate} className="inline-flex items-center gap-1 text-sm text-slate-400 hover:text-white"><X size={16} /> Cancel</button>}
                                 </div>
@@ -208,7 +208,7 @@ export default function ProjectsPage() {
                                 <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
                                     {projects.map((project) => (
                                         <article key={project._id} className="overflow-hidden rounded-2xl border border-slate-800 bg-slate-900/70">
-                                            {project.image ? <img src={project.image} alt="" className="h-40 w-full object-cover" /> : <div className="flex h-40 items-center justify-center bg-slate-950 text-slate-600"><ImageIcon size={30} /></div>}
+                                            {project.image ? <img src={resolveImageUrl(project.image)} alt="" className="h-40 w-full object-cover" /> : <div className="flex h-40 items-center justify-center bg-slate-950 text-slate-600"><ImageIcon size={30} /></div>}
                                             <div className="p-4">
                                                 <div className="flex items-start justify-between gap-3"><h3 className="font-semibold text-white">{project.title}</h3>{project.featured && <Star size={16} className="shrink-0 text-amber-300" />}</div>
                                                 <p className="mt-2 line-clamp-3 text-sm leading-6 text-slate-400">{project.description}</p>

@@ -5,7 +5,7 @@ import { Award, Edit3, Image as ImageIcon, Plus, RefreshCw, Trash2, X } from 'lu
 import Header from '@/components/Header';
 import Sidebar from '@/components/Sidebar';
 import ProtectedRoute from '@/components/ProtectedRoute';
-import { createCertification, deleteCertification, getCertifications, updateCertification, uploadProjectImage } from '@/lib/api';
+import { createCertification, deleteCertification, getCertifications, updateCertification, resolveImageUrl, uploadProjectImage } from '@/lib/api';
 
 const inputClass = 'w-full rounded-lg border border-slate-700 bg-slate-950/70 px-3 py-2.5 text-sm text-white outline-none transition focus:border-purple-500';
 
@@ -190,13 +190,13 @@ export default function CertificationsPage() {
                                             }}
                                             className={`${inputClass} file:mr-3 file:rounded-md file:border-0 file:bg-purple-600 file:px-3 file:py-1.5 file:text-xs file:font-semibold file:text-white`}
                                         />
-                                        <span className="mt-1 block text-xs text-slate-500">PNG, JPG, GIF, or WebP, up to 5 MB.</span>
+                                        <span className="mt-1 block text-xs text-slate-500">PNG, JPG, GIF, or WebP, up to 4 MB.</span>
                                     </label>
                                     <Field label="Credential URL" name="credentialUrl" type="url" value={form.credentialUrl} onChange={handleChange} placeholder="https://example.com/credential" />
                                     <label className="block text-sm text-slate-300">
                                         <span className="mb-1.5 block text-xs font-semibold uppercase tracking-wide text-slate-400">Image preview</span>
                                         <div className="flex h-28 items-center justify-center overflow-hidden rounded-lg border border-slate-700 bg-slate-950">
-                                            {imagePreview || form.image ? <img src={imagePreview || form.image} alt="Certificate preview" className="h-full w-full object-contain" /> : <ImageIcon size={24} className="text-slate-600" />}
+                                            {imagePreview || form.image ? <img src={imagePreview || resolveImageUrl(form.image)} alt="Certificate preview" className="h-full w-full object-contain" /> : <ImageIcon size={24} className="text-slate-600" />}
                                         </div>
                                         {imageFile && <span className="mt-1 block truncate text-xs text-purple-300">{imageFile.name}</span>}
                                         {!imageFile && form.image && <span className="mt-1 block truncate text-xs text-slate-500">Current image is kept unless you choose a replacement.</span>}
@@ -215,7 +215,7 @@ export default function CertificationsPage() {
                                 <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
                                     {certifications.map((certification) => (
                                         <article key={certification._id} className="overflow-hidden rounded-2xl border border-slate-800 bg-slate-900/70">
-                                            {certification.image ? <img src={certification.image} alt="" className="h-44 w-full bg-slate-950 object-contain" /> : <div className="flex h-44 items-center justify-center bg-slate-950 text-slate-600"><Award size={30} /></div>}
+                                            {certification.image ? <img src={resolveImageUrl(certification.image)} alt="" className="h-44 w-full bg-slate-950 object-contain" /> : <div className="flex h-44 items-center justify-center bg-slate-950 text-slate-600"><Award size={30} /></div>}
                                             <div className="p-5">
                                                 <h3 className="font-semibold text-white">{certification.title}</h3>
                                                 <p className="mt-1 text-sm text-slate-300">{certification.issuer}</p>

@@ -21,7 +21,7 @@ import {
 import { OverlayScrollbarsComponent } from "overlayscrollbars-react";
 import { FaLaptop, FaShoppingCart, FaUsers } from "react-icons/fa";
 import { IoLayers } from "react-icons/io5";
-import { fetchPortfolioData } from "@/lib/api";
+import { fetchPortfolioData, resolveImageUrl } from "@/lib/api";
 
 const serviceIcons = {
   Code2,
@@ -400,7 +400,7 @@ function CertificationColumn({ certifications }) {
                     className="relative mx-auto flex h-[145px] w-[110px] shrink-0 items-center justify-center overflow-hidden border border-[var(--border)] bg-white shadow-lg sm:mx-0 lg:mx-auto xl:mx-0"
                   >
                     {certification.image ? (
-                      <img src={certification.image} alt={`${certification.title} certificate`} className="h-full w-full object-cover" />
+                      <img src={resolveImageUrl(certification.image)} alt={`${certification.title} certificate`} className="h-full w-full object-cover" />
                     ) : <Award size={32} className="text-slate-400" />}
                   </motion.div>
                   <div className="relative flex flex-1 flex-col justify-center">
