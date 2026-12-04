@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { CometCard } from "@/components/ui/comet-card";
@@ -638,6 +638,10 @@ function ProjectCard({ project, index }) {
                         {project.title}
                     </h3>
 
+                    {/* Description: 2 lines, then Read more */}
+
+                    {project.description && <ProjectDescription text={project.description} />}
+
                     {/* Technology */}
 
                     <div className="mt-2 flex min-h-[36px] flex-wrap items-center gap-x-1.5 gap-y-1">
@@ -675,6 +679,51 @@ function ProjectCard({ project, index }) {
                 </div>
             </motion.article>
         </CometCard>
+    );
+}
+
+/* =========================================================
+   PROJECT DESCRIPTION (2 lines + Read more / Read less)
+========================================================= */
+
+function ProjectDescription({ text }) {
+    const [expanded, setExpanded] = useState(false);
+    const [overflows, setOverflows] = useState(false);
+    const textRef = useRef(null);
+
+    // Show the toggle only when the text is really longer than 2 lines.
+    // Re-checked on resize, since the card width changes with the screen.
+    useEffect(() => {
+        const element = textRef.current;
+        if (!element) return undefined;
+
+        const observer = new ResizeObserver(() => {
+            if (!expanded) setOverflows(element.scrollHeight > element.clientHeight + 1);
+        });
+        observer.observe(element);
+        return () => observer.disconnect();
+    }, [expanded, text]);
+
+    return (
+        <div className="mt-1.5">
+            <p
+                ref={textRef}
+                className={`text-[13px] leading-5 text-[var(--muted)] ${expanded ? "" : "line-clamp-2"}`}
+            >
+                {text}
+            </p>
+
+            {(overflows || expanded) && (
+                <button
+                    type="button"
+                    onClick={() => setExpanded((value) => !value)}
+                    aria-expanded={expanded}
+                    className="mt-1 text-xs font-semibold text-[var(--primary-light)] transition-colors hover:text-purple-400"
+                >
+                    {expanded ? "Read less ↑" : "Read more →"}
+                </button>
+            )}
+        </div>
     );
 }
 
