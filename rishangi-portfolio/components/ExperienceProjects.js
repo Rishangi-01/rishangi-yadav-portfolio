@@ -397,7 +397,7 @@ function ProjectsColumn({ projects }) {
                 className="experience-scroll-area max-h-[680px] px-4 py-8 sm:px-6"
             >
 
-                <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+                <div className="grid auto-rows-fr grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
                     {projects.map((project, index) => (
                         <ProjectCard
                             key={project.title}
@@ -428,7 +428,7 @@ function ProjectsColumn({ projects }) {
 
 function ProjectCard({ project, index }) {
     return (
-        <CometCard rotateDepth={8} translateDepth={6}>
+        <CometCard rotateDepth={8} translateDepth={6} className="h-full [&>div]:h-full">
             <motion.article
                 initial={{
                     opacity: 0,
@@ -450,7 +450,7 @@ function ProjectCard({ project, index }) {
                 whileHover={{
                     y: -7,
                 }}
-                className="group relative overflow-hidden rounded-2xl border border-[var(--border)] p-2 shadow-[0_8px_35px_rgba(0,0,0,0.12)] backdrop-blur-sm transition-colors duration-300 hover:border-purple-500/50"
+                className="group relative flex h-full flex-col overflow-hidden rounded-2xl border border-[var(--border)] p-2 shadow-[0_8px_35px_rgba(0,0,0,0.12)] backdrop-blur-sm transition-colors duration-300 hover:border-purple-500/50"
             >
                 {/* Animated glow */}
 
@@ -485,14 +485,16 @@ function ProjectCard({ project, index }) {
 
                 {/* Content */}
 
-                <div className="relative z-10 px-2 pb-1 pt-4">
+                <div className="relative z-10 flex flex-1 flex-col px-2 pb-1 pt-4">
                     <h3 className="text-base font-bold transition-colors duration-300 group-hover:text-[var(--primary-light)]">
                         {project.title}
                     </h3>
 
                     {/* Description: 2 lines, then Read more */}
 
-                    {project.description && <ProjectDescription text={project.description} />}
+                    <div className="min-h-[46px]">
+                        {project.description && <ProjectDescription text={project.description} />}
+                    </div>
 
                     {/* Technology */}
 
@@ -512,7 +514,7 @@ function ProjectCard({ project, index }) {
 
                     {/* Buttons */}
 
-                    <div className="mt-4 flex gap-2">
+                    <div className="mt-auto flex gap-2 pt-4">
                         <ProjectButton
                             href={project.live}
                             icon={<ExternalLink size={14} />}
