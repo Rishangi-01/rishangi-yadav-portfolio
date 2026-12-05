@@ -1,6 +1,5 @@
 "use client";
 
-import { useEffect, useState } from "react";
 import { motion } from "motion/react";
 import { SectionBackground, SectionTitle } from "@/components/SectionDecor";
 import { CometCard } from "@/components/ui/comet-card";
@@ -21,7 +20,7 @@ import {
 import { OverlayScrollbarsComponent } from "overlayscrollbars-react";
 import { FaLaptop, FaShoppingCart, FaUsers } from "react-icons/fa";
 import { IoLayers } from "react-icons/io5";
-import { fetchPortfolioData, resolveImageUrl } from "@/lib/api";
+import { education, certifications, services } from "@/lib/portfolioData";
 
 const serviceIcons = {
   Code2,
@@ -40,36 +39,6 @@ const serviceColors = ["purple", "pink", "green", "cyan", "teal"];
 
 
 export default function EducationServices() {
-  const [education, setEducation] = useState([]);
-  const [certifications, setCertifications] = useState([]);
-  const [services, setServices] = useState([]);
-
-  useEffect(() => {
-    let active = true;
-
-    fetchPortfolioData("/api/education").then((records) => {
-      if (active) setEducation(Array.isArray(records) ? records : []);
-    }).catch(() => {
-      if (active) setEducation([]);
-    });
-
-    fetchPortfolioData("/api/certifications").then((records) => {
-      if (active) setCertifications(Array.isArray(records) ? records : []);
-    }).catch(() => {
-      if (active) setCertifications([]);
-    });
-
-    fetchPortfolioData("/api/services").then((records) => {
-      if (active) setServices(Array.isArray(records) ? records : []);
-    }).catch(() => {
-      if (active) setServices([]);
-    });
-
-    return () => {
-      active = false;
-    };
-  }, []);
-
   return (
     <section
       id="education"
@@ -400,7 +369,7 @@ function CertificationColumn({ certifications }) {
                     className="relative mx-auto flex h-[145px] w-[110px] shrink-0 items-center justify-center overflow-hidden border border-[var(--border)] bg-white shadow-lg sm:mx-0 lg:mx-auto xl:mx-0"
                   >
                     {certification.image ? (
-                      <img src={resolveImageUrl(certification.image)} alt={`${certification.title} certificate`} className="h-full w-full object-cover" />
+                      <img src={certification.image} alt={`${certification.title} certificate`} className="h-full w-full object-cover" />
                     ) : <Award size={32} className="text-slate-400" />}
                   </motion.div>
                   <div className="relative flex flex-1 flex-col justify-center">

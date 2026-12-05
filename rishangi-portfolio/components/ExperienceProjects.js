@@ -14,68 +14,12 @@ import { motion } from "motion/react";
 import { FaArrowRight, FaGithub } from "react-icons/fa";
 import { OverlayScrollbarsComponent } from "overlayscrollbars-react";
 import "overlayscrollbars/overlayscrollbars.css";
-import { API_URL, resolveImageUrl } from "@/lib/api";
+import { experiences as experienceData, projects as projectData } from "@/lib/portfolioData";
 import { SectionBackground, SectionTitle } from "@/components/SectionDecor";
 
 /* =========================================================
    EXPERIENCE DATA
 ========================================================= */
-
-const fallbackExperiences = [
-
-    {
-        year: "May 2025 – Present",
-        role: "MERN Stack Developer",
-        company: "Thixpro Technologies Pvt. Ltd.",
-        location: "Noida",
-        current: true,
-
-        points: [
-            "Developed responsive web applications",
-            "Built REST APIs using Node.js & Express",
-            "Worked with MongoDB",
-            "Integrated frontend and backend",
-            "Fixed bugs and improved application performance",
-        ],
-        logo: "/images/thixpro-logo.png",
-        href: "https://www.thixpro.com/"
-    },
-
-    {
-        year: "January 2025 – May 2025",
-        role: "Frontend Developer",
-        company: "Bhoomi Techzone Pvt. Ltd.",
-        location: "Noida",
-        current: false,
-
-        points: [
-            "Built responsive React.js interfaces",
-            "Developed reusable components",
-            "Implemented responsive designs",
-            "Integrated frontend features based on project requirements",
-        ],
-        logo: "/images/bhoomi-logo.png",
-        href: "https://bhoomitechzone.in/",
-    },
-
-    {
-        year: "July 2024 – December 2024",
-        role: "MERN Stack Development Trainee",
-        company: "DigiCoders",
-        location: "Lucknow",
-        current: false,
-
-        points: [
-            "Learned and implemented MERN Stack development practices",
-            "Built responsive web applications using React.js",
-            "Developed REST APIs using Node.js and Express.js",
-            "Worked with MongoDB for database management",
-            "Built reusable components and integrated frontend with backend",
-        ],
-        logo: "/images/digicoders-logo.png",
-        href: "https://thedigicoders.com/",
-    },
-];
 
 function formatExperienceDate(value) {
     if (!value) return "";
@@ -97,7 +41,7 @@ function mapExperience(experience) {
     return {
         ...experience,
         year: [startDate, endDate].filter(Boolean).join(" – "),
-        logo: resolveImageUrl(experience.logo),
+        logo: experience.logo,
         href: experience.companyUrl || "",
         points: Array.isArray(experience.points) ? experience.points : [],
     };
@@ -107,113 +51,21 @@ function mapExperience(experience) {
    PROJECT DATA
 ========================================================= */
 
-const fallbackProjects = [
-    {
-        title: "Lane24 Storefront",
-        description: "Modern e-commerce experience with product discovery and UX-focused ordering flow.",
-        tech: ["React", "Node.js", "Express", "MongoDB"],
-        image: "/images/projects/lane24.png",
-        live: "https://github.com/Rishangi-01/",
-        github: "https://github.com/Rishangi-01/",
-    },
+const experiences = experienceData.map(mapExperience);
 
-    {
-        title: "QCI Portal",
-        description: "Responsive admin dashboard created for operational workflow visibility and management.",
-        tech: ["React", "Node.js", "MySQL"],
-        image: "/images/projects/qci-portal.png",
-        live: "https://github.com/Rishangi-01/",
-        github: "https://github.com/Rishangi-01/",
-    },
-
-    {
-        title: "Sports Gaming Platform",
-        description: "Interactive game portal with community-first UI patterns and streamlined browsing experience.",
-        tech: ["React", "Node.js", "MongoDB"],
-        image: "/images/projects/sports-gaming-platform.png",
-        live: "https://github.com/Rishangi-01/",
-        github: "https://github.com/Rishangi-01/",
-    },
-
-    {
-        title: "BloodKart",
-        description: "Service-driven platform designed to simplify donor and campaign discovery in a clean layout.",
-        tech: ["React", "Node.js", "MongoDB"],
-        image: "/images/projects/bloodkart.png",
-        live: "https://github.com/Rishangi-01/",
-        github: "https://github.com/Rishangi-01/",
-    },
-
-    {
-        title: "ThixIndia Business App",
-        description: "Scalable commercial interface built to support business operations and product engagement.",
-        tech: ["React", "Socket.io", "MongoDB"],
-        image: "/images/projects/thixindia.png",
-        live: "https://github.com/Rishangi-01/",
-        github: "https://github.com/Rishangi-01/",
-    },
-
-    {
-        title: "Portfolio & Creative Work",
-        description: "Personal brand website featuring motion-rich sections and modern developer storytelling.",
-        tech: ["Next.js", "Tailwind CSS"],
-        image: "/images/projects/auth-system.jpg",
-        live: "#contact",
-        github: "https://github.com/Rishangi-01/",
-    },
-];
+const projects = projectData.map((project) => ({
+    ...project,
+    image: project.image || "/images/projects/auth-system.jpg",
+    tech: project.technologies || [],
+    live: project.liveUrl || "#contact",
+    github: project.githubUrl || "#contact",
+}));
 
 /* =========================================================
    MAIN COMPONENT
 ========================================================= */
 
 export default function ExperienceProjects() {
-    const [experiences, setExperiences] = useState(fallbackExperiences);
-    const [projects, setProjects] = useState(fallbackProjects);
-
-    useEffect(() => {
-        const loadExperiences = async () => {
-            try {
-                const response = await fetch(
-                    `${API_URL}/api/experience`,
-                    { cache: "no-store" }
-                );
-                const payload = await response.json();
-
-                if (response.ok && Array.isArray(payload.data)) {
-                    setExperiences(payload.data.map(mapExperience));
-                }
-            } catch (error) {
-                console.error("Unable to load experience", error);
-            }
-        };
-
-        const loadProjects = async () => {
-            try {
-                const response = await fetch(
-                    `${API_URL}/api/projects`,
-                    { cache: "no-store" }
-                );
-                const payload = await response.json();
-
-                if (response.ok && Array.isArray(payload.data) && payload.data.length > 0) {
-                    setProjects(payload.data.map((project) => ({
-                        ...project,
-                        image: resolveImageUrl(project.image) || "/images/projects/auth-system.jpg",
-                        tech: project.technologies || [],
-                        live: project.liveUrl || "#contact",
-                        github: project.githubUrl || "#contact",
-                    })));
-                }
-            } catch (error) {
-                console.error("Unable to load projects", error);
-            }
-        };
-
-        loadExperiences();
-        loadProjects();
-    }, []);
-
     return (
         <section
             id="experience"
