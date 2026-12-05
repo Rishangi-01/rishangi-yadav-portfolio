@@ -5,3 +5,13 @@ node_modules
 uploads/*
 npm-debug.log*
 .DS_Store
+
+# Restored images referenced by the database
+!uploads/1793086194342-screenshot-169.png
+!uploads/1793086257379-screenshot-170.png
+!uploads/1793086425362-screenshot-172.png
+!uploads/1793086623546-screenshot-173.png
+!uploads/1793086811981-thixpro-logo.png
+!uploads/1793086928513-bhoomi-tech-logo.webp
+!uploads/1793086938427-digicoders-technologies-logo.jpg
+!uploads/1791228505665-qci-portal.png
