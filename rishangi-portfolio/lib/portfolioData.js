@@ -120,7 +120,7 @@ export const projects = [
   {
     "_id": "6ab5713144f7880a7df4f80c",
     "title": "Lane24 Storefront",
-    "description": "My vision is to complement architects' creativity with sophisticated styling that perfects and personalizes every space.",
+    "description": "",
     "image": "/images/projects/lane24.png",
     "technologies": [
       "React• Node.js• Express• MongoDB"
